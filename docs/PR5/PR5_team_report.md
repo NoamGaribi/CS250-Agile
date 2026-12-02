@@ -40,13 +40,12 @@ Anything not listed in scope is a change request (see Change Control).
 
 ## 2. Top Risks
 
-fill in after cutoff more in risk_register.md
-
 | Rank | Risk (short) | Exposure | Owner | Why it ranks here |
 |------|--------------|----------|-------|-------------------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | Given that we've had repeated trouble connecting to the shared MySQL database, then there is concern that I can't debug the confirm/reject SQL until late. | 1.6 | Jania| |
+| 2 | Given that there are no automated tests and the parser uses keyword matching, then there is concern that the review page shows wrong courses in untested audit formats.| 1.5 | Yuno |  |
+| 3 | Given that the parser was never tested on a full audit, then there is concern that the F-grade fix misreads other classes and the review page shows wrong progress.| 1.5 | Jania |  |
+| 4 | Given that my "My Progress" card depends on Jania's unfinished confirm/reject functions, then there is concern that I can't test the card before Dec 10.\* | 0.8 | Sunny | |
 
 ---
 
