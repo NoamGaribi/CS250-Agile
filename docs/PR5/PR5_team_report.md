@@ -1,0 +1,71 @@
+# PR5 Team Report
+
+**Team:** Group 09
+
+**Members:** Sunny Suarez, Jania Little, Yuno Dela Pena
+
+---
+
+## 1. Feature Scope
+
+**Feature:** Students review what the app read from their uploaded degree audit and confirm or reject it before it is used on their dashboard.
+
+**PR4 feature Issue:** NEEDS LINK
+
+**User story:** As an SDSU student, I want to review what the app read from my uploaded degree audit and confirm it, so that I can trust my progress and see which courses and requirements I still need.
+
+### Acceptance Criteria
+
+1. **Review after upload.** Given I am logged in and upload a valid degree audit, when the upload finishes, then I am taken to a review page that lists every course read from the audit with its course code, term, grade and status (completed or in progress), plus each requirement and its status.
+2. **Confirm or reject.** Given I am on the review page for my uploaded audit, when I click **Confirm**, then the audit's status changes to confirmed and my dashboard shows my completed courses and remaining requirements. When I click **Reject** instead, the status changes to rejected and that audit is never used on my dashboard.
+3. **Failed classes are not counted.** Given my audit includes a class with a failing grade (F, NC or NP), when I review it, then that class is not listed as completed and does not appear in my completed courses on the dashboard.
+4. **Only I can see my audit.** Given I am logged in, when I try to open the review page for another student's audit, then I am blocked from seeing it and sent back to my dashboard.
+
+### In Scope
+
+1. `/dashboard/review/[auditId]`: tables of parsed courses (code, term, grade, status) and requirement results, for the logged-in user's own audit only.
+2. **Confirm** and **Reject** buttons. A server action updates `audit_imports.status` and `confirmed_at`.
+3. After upload, the form links to the review page instead of only showing "audit #N".
+4. A "My Progress" card on the dashboard. It calls `getDegreeProgress()` and shows completed courses and remaining requirements, plus an "upload an audit" message if nothing has been confirmed yet.
+5. The F-grade bug fix (JL-01), since the review page would otherwise show failed classes as completed.
+
+### Out of Scope
+
+- Editing a course before confirming (the "Manually Enter Completed Classes" use case)
+- Wiring the recommender and roadmap
+
+Anything not listed in scope is a change request (see Change Control).
+
+---
+
+## 2. Top Risks
+
+fill in after cutoff more in risk_register.md
+
+| Rank | Risk (short) | Exposure | Owner | Why it ranks here |
+|------|--------------|----------|-------|-------------------|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+
+---
+
+## 3. Change Control
+
+When someone wants something that is not in scope, they write it down as a GitHub Issue labeled "change request" that says what is being asked and why. The team then prices it in days of work and checks what it would push out before Dec 10. The team decides together whether to accept it, defer it, or decline it, and we record the decision on the Issue. If we accept it, we update the scope lists and `risk_register.md` the same day so the documents always match what we are building.
+
+---
+
+## 4. Board Snapshot
+
+![Project board](screenshots/board.png)
+
+---
+
+## 5. Build Plan
+
+| Person (current area) | Work |
+|-----------------------|------|
+| Jania (parsing + data) | Fix the F bug. Add automated parser tests to the PR check. In `AuditRepository.ts`, add `getAuditForReview(auditId, userId)` plus the SQL for `confirmAudit` and `rejectAudit`. |
+| Yuno (upload + review page) | Build the review page UI and the link from the upload form. Add the Confirm/Reject buttons and the server action that calls Jania's confirm/reject functions. |
+| Sunny (accounts + dashboard) | Build the dashboard "My Progress" card. Add the login and ownership checks so students only see and confirm their own audits. Write the user story and docs. |
