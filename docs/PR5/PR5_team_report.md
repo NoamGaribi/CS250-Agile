@@ -42,7 +42,7 @@ Anything not listed in scope is a change request (see Change Control).
 
 | Rank | Risk (short) | Exposure | Owner | Why it ranks here |
 |------|--------------|----------|-------|-------------------|
-| 1 | Given that we've had repeated trouble connecting to the shared MySQL database, then there is concern that I can't debug the confirm/reject SQL until late. | 1.6 | Jania| | It has already happened several times, so it's the most likely risk. It also blocks the whole feature: if I can't test confirm/reject, Yuno's buttons and Sunny's progress card can't be tested either. |
+| 1 | Given that we've had repeated trouble connecting to the shared MySQL database, then there is concern that I can't debug the confirm/reject SQL until late. | 1.6 | Jania| It has already happened several times, so it's the most likely risk. It also blocks the whole feature: if I can't test confirm/reject, Yuno's buttons and Sunny's progress card can't be tested either. |
 | 2 | Given that there are no automated tests and the parser uses keyword matching, then there is concern that the review page shows wrong courses in untested audit formats.| 1.5 | Yuno |  |
 | 3 | Given that the parser was never tested on a full audit, then there is concern that the F-grade fix misreads other classes and the review page shows wrong progress.| 1.5 | Jania | Wrong progress is the worst outcome for students, so the impact is high. It's less likely than #1 because the JL-01 and JL-02 tests will catch some mistakes when I make the fix, so it ranks just below. |
 | 4 | Given that my "My Progress" card depends on Jania's unfinished confirm/reject functions, then there is concern that I can't test the card before Dec 10.\* | 0.8 | Sunny | |
