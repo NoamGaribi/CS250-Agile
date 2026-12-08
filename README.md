@@ -59,10 +59,10 @@ After that, create an .env.local file inside the my-app folder.
 Add: 
 DB_HOST=your_database_host
 DB_PORT=3306
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
+DB_USER=root
+DB_PASSWORD=
 DB_NAME=degree_planner
-AUTH_SECRET =  your_auth_secret, generate by "running npx auth secret"
+AUTH_SECRET =  your_auth_secret, generate by running "npx auth secret"
 ```
 
 Those values are used by app/lib/db.ts
