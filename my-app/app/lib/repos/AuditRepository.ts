@@ -386,3 +386,65 @@ export async function getAuditForReview(
     }))
   };
 }
+
+// -------------------------------------------------
+// CONFIRMS OR REJECTS AN AUDIT AFTER THE STUDENT
+// HAS REVIEWED WHAT WAS READ FROM IT
+//
+// EACH IS ONE UPDATE THAT MATCHES BOTH THE AUDIT ID
+// AND THE USER ID, SO A STUDENT CANNOT CHANGE ANOTHER
+// STUDENT'S AUDIT. IT ONLY CHANGES AN AUDIT THAT IS
+// STILL pending_review, SO A STALE CLICK CANNOT FLIP
+// AN AUDIT THAT WAS ALREADY DECIDED.
+//
+// RETURNS true IF THE AUDIT WAS CHANGED, false IF NOT.
+// -------------------------------------------------
+
+export async function confirmAudit(
+  auditId: number,
+  userId: number
+): Promise<boolean> {
+
+  const [result] =
+    await pool.query<ResultSetHeader>(
+      `
+      UPDATE audit_imports
+
+      SET
+        status = 'confirmed',
+        confirmed_at = NOW()
+
+      WHERE id = ?
+        AND user_id = ?
+        AND status = 'pending_review'
+      `,
+      [auditId, userId]
+    );
+
+  return result.affectedRows === 1;
+}
+
+
+export async function rejectAudit(
+  auditId: number,
+  userId: number
+): Promise<boolean> {
+
+  const [result] =
+    await pool.query<ResultSetHeader>(
+      `
+      UPDATE audit_imports
+
+      SET
+        status = 'rejected',
+        confirmed_at = NULL
+
+      WHERE id = ?
+        AND user_id = ?
+        AND status = 'pending_review'
+      `,
+      [auditId, userId]
+    );
+
+  return result.affectedRows === 1;
+}
