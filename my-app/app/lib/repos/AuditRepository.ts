@@ -253,3 +253,136 @@ export async function saveDegreeAudit(
 
   }
 }
+
+// -------------------------------------------------
+// GETS ONE AUDIT FOR THE REVIEW PAGE
+//
+// ONLY RETURNS THE AUDIT IF IT BELONGS TO userId.
+// ANOTHER STUDENT'S AUDIT COMES BACK AS null, AND
+// NOTHING ELSE ABOUT IT IS READ.
+//
+// RUNS THREE QUERIES, IN THIS ORDER:
+//   1) THE AUDIT (MATCHING auditId AND userId)
+//   2) ITS COURSES
+//   3) ITS REQUIREMENT RESULTS
+// -------------------------------------------------
+
+interface AuditReviewRow extends RowDataPacket {
+  id: number;
+  status: "pending_review" | "confirmed" | "rejected";
+  audit_date: Date | string | null;
+}
+
+interface AuditCourseRow extends RowDataPacket {
+  course_code: string;
+  term_label: string | null;
+  grade: string | null;
+  status: string | null;
+}
+
+interface AuditRequirementRow extends RowDataPacket {
+  audit_requirement_name: string;
+  status: string;
+}
+
+export interface AuditForReview {
+  id: number;
+  status: "pending_review" | "confirmed" | "rejected";
+  auditDate: string | null;
+  courses: {
+    courseCode: string;
+    termLabel: string | null;
+    grade: string | null;
+    status: string | null;
+  }[];
+  requirements: {
+    name: string;
+    status: string;
+  }[];
+}
+
+export async function getAuditForReview(
+  auditId: number,
+  userId: number
+): Promise<AuditForReview | null> {
+
+  // 1) THE AUDIT. THE user_id CHECK IS WHAT KEEPS
+  // ONE STUDENT FROM READING ANOTHER STUDENT'S AUDIT.
+  const [auditRows] =
+    await pool.query<AuditReviewRow[]>(
+      `
+      SELECT
+        id,
+        status,
+        audit_date
+
+      FROM audit_imports
+
+      WHERE id = ?
+        AND user_id = ?
+      `,
+      [auditId, userId]
+    );
+
+  if (auditRows.length === 0) {
+    return null;
+  }
+
+  const audit = auditRows[0];
+
+  // 2) THE COURSES READ FROM THE AUDIT, IN THE ORDER THEY WERE SAVED
+  const [courseRows] =
+    await pool.query<AuditCourseRow[]>(
+      `
+      SELECT
+        course_code,
+        term_label,
+        grade,
+        status
+
+      FROM user_courses
+
+      WHERE audit_import_id = ?
+        AND user_id = ?
+
+      ORDER BY id
+      `,
+      [auditId, userId]
+    );
+
+  // 3) THE REQUIREMENT RESULTS
+  const [requirementRows] =
+    await pool.query<AuditRequirementRow[]>(
+      `
+      SELECT
+        audit_requirement_name,
+        status
+
+      FROM audit_requirement_results
+
+      WHERE audit_import_id = ?
+
+      ORDER BY id
+      `,
+      [auditId]
+    );
+
+  return {
+    id: audit.id,
+    status: audit.status,
+    auditDate:
+      audit.audit_date instanceof Date
+        ? audit.audit_date.toISOString().slice(0, 10)
+        : audit.audit_date ?? null,
+    courses: courseRows.map((row) => ({
+      courseCode: row.course_code,
+      termLabel: row.term_label,
+      grade: row.grade,
+      status: row.status
+    })),
+    requirements: requirementRows.map((row) => ({
+      name: row.audit_requirement_name,
+      status: row.status
+    }))
+  };
+}
