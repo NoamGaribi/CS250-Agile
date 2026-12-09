@@ -1,6 +1,12 @@
 import { auth } from "@/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import MyProgressCard from "./MyProgressCard"; // NEW
+import { buildProgressSummary } from "@/app/lib/progressSummary"; // NEW
+import {
+  getDegreeProgress,
+  hasConfirmedAudit,
+} from "@/app/lib/repos/DegreeProgressRepository"; // NEW
 
 // Shared look for the three dashboard cards
 const cardClass =
@@ -14,6 +20,13 @@ export default async function Dashboard() {
   if (!session) {
     redirect("/");
   }
+
+  // loaded progress only from this student's most recent confirmed audit
+  const userId = Number(session.user?.id);
+  const progress = (await hasConfirmedAudit(userId))
+    ? await getDegreeProgress(userId)
+    : null;
+  const summary = buildProgressSummary(progress);
 
   return (
     <>
@@ -49,7 +62,7 @@ export default async function Dashboard() {
           </span>
         </button>
 
-        {/* Upload Degree Audit: goes to the upload page */}
+        {/* Upload Degree Audit goes to  upload page */}
         <Link
           href="/dashboard/upload"
           className={`${cardClass} hover:border-red-400 hover:shadow-xl`}
@@ -64,6 +77,9 @@ export default async function Dashboard() {
             Upload &rarr;
           </span>
         </Link>
+
+        {/* added Progress card full width, shows confirmed audits only */}
+        <MyProgressCard summary={summary} />
       </div>
     </>
   );
