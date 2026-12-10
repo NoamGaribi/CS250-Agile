@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { uploadAudit, type UploadState } from "./action";
+import Link from "next/link";
 
 const initialState: UploadState = { status: "idle", message: "" };
 
@@ -100,6 +101,14 @@ export default function UploadAuditForm() {
         >
           {state.status === "success" ? "Upload succeeded! " : ""}
           {state.message}
+          {state.status === "success" && state.auditId && (
+            <Link
+              href={`/dashboard/review/${state.auditId}`}
+              className="ml-2 font-medium underline"
+            >
+              Review your audit &rarr;
+            </Link>
+          )}
         </div>
       )}
     </form>

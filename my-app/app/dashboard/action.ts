@@ -9,6 +9,7 @@ import { extractText, getDocumentProxy } from "unpdf";
 export type UploadState = {
     status: "idle" | "success" | "error";
     message: string;
+    auditId?: number; 
 };
 
 export async function uploadAudit(prevState: UploadState, formData : FormData): Promise<UploadState> {
@@ -60,7 +61,9 @@ export async function uploadAudit(prevState: UploadState, formData : FormData): 
         return {
             status: "success",
             message: `"${file.name}" was saved (audit #${auditImportId}).`,
+            auditId: auditImportId,
         };
+        
     } catch (error) {
         console.error("Failed to save audit:", error);
         return { status: "error", message: "Upload failed. Please try again." };
