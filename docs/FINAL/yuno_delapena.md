@@ -42,9 +42,9 @@ All 21 tests in 5 files pass on `main`. No test is failing.
 ## 5. My Risks
 **R-YD-01:** no automated tests plus a keyword-matching parser, so the review page could show wrong courses or statuses and students could confirm bad data.
 
-**Did the trigger fire?** [No / Yes. The trigger was a test audit where the review page listed a course or status that did not match the original. Say what you saw when you compared the page to your real audit.]
+**Did the trigger fire?** No. I uploaded real audits, compared the review page to my audit, and the courses, terms, grades and statuses matched.
 **What I did:** I showed the parsed data exactly as read, so a mistake is visible before the student confirms. I kept the Reject button next to Confirm, so a student can discard a bad parse, and I relied on Jania's parser tests, which now run in the PR check. I tested the page with a real audit upload and checked its output.
-**Final status:** [Watching / Closed] [Use Watching if you only tested one or two audits, since other audit formats have not been tried.]
+**Final status:** Watching. I tested only my own audit format, so other majors' audits have not been tried.
 
 ## 6. AI disclosure
 I used Claude to help me write this file, design the review logic, and fix lint and type errors. 
