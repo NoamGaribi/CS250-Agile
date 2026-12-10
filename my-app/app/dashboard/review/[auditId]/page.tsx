@@ -41,7 +41,7 @@ export default async function ReviewPage({
           <tr><th>Course</th><th>Term</th><th>Grade</th><th>Status</th></tr>
         </thead>
         <tbody>
-          {audit.courses.map((c: any) => (
+          {audit.courses.map((c) => (
             <tr key={`${c.courseCode}-${c.termLabel}`}>
               <td>{c.courseCode}</td><td>{c.termLabel}</td><td>{c.grade}</td><td>{c.status}</td>
             </tr>
@@ -51,7 +51,7 @@ export default async function ReviewPage({
 
       <h2 className="mt-8 text-xl font-semibold text-zinc-900">Requirements</h2>
       <ul className="mt-2 text-sm text-zinc-700">
-        {audit.requirements.map((r: any) => (
+        {audit.requirements.map((r) => (
           <li key={r.name}>{r.name}: {r.status}</li>
         ))}
       </ul>

@@ -1,5 +1,11 @@
+import type * as auditRepo from "@/app/lib/repos/AuditRepository";
+
+export type ReviewAudit = NonNullable<
+  Awaited<ReturnType<typeof auditRepo.getAuditForReview>>
+>;
+
 type Repo = {
-    getAuditForReviewDecision: (auditID: number, userID: number ) => Promise<any | null>;
+    getAuditForReviewDecision: (auditID: number, userID: number ) => Promise<ReviewAudit | null>;
     confirmAudit: (auditID: number, userID: number) => Promise<boolean>;
     rejectAudit: (auditID: number, userID: number) => Promise<boolean>;
 }
